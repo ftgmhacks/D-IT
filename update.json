@@ -6,11 +6,11 @@
   "message": "D-IT 2.6 is available. Update now for the best experience.",
   "forceUpdate": false,
   "announcement": {
-    "id": "",
-    "title": "",
-    "message": "",
-    "imageUrl": "",
-    "buttonText": "",
-    "buttonUrl": ""
+    "id": "1",
+    "title": "New Offer",
+    "message": "Get Capcut Pro",
+    "imageUrl": "https://i.postimg.cc/RVM4Fy0z/pak-digital-store.png",
+    "buttonText": "Get",
+    "buttonUrl": "https://ftgmtools.pages.dev"
   }
 }
