@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D-IT Downloader — FTGM HACKS ©</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --card-bg: rgba(16, 24, 40, 0.72);
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #00e5ff;
+      --accent-2: #7c3aed;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 229, 255, 0.14), transparent 35%),
+        radial-gradient(circle at 80% 80%, rgba(124, 58, 237, 0.16), transparent 35%),
+        var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(0, 229, 255, 0.25);
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.65rem;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #ffffff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: rgba(7, 11, 20, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 6px 6px 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-group:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15);
+    }
+
+    .input-group i.link-icon {
+      color: var(--text-muted);
+      margin-right: 10px;
+    }
+
+    .input-group input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      padding: 10px 0;
+    }
+
+    .paste-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .paste-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .download-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .download-btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .download-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .result-card {
+      display: none;
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .result-card.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .result-header {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .thumb {
+      width: 84px;
+      height: 58px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+    }
+
+    .result-info h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .result-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .format-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .format-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .format-btn:hover {
+      background: rgba(0, 229, 255, 0.2);
+    }
+
+    .footer {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .socials a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .socials a:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .copyright {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #111827;
+      border: 1px solid var(--accent);
+      color: var(--text-main);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 100;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-overlay"></div>
+
+  <main class="container">
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-cloud-arrow-down"></i>
+      </div>
+      <h1>D-IT Downloader</h1>
+      <p class="subtitle">Fast &amp; Simple Media Downloader by FTGM HACKS ©</p>
+    </div>
+
+    <div class="input-group">
+      <i class="fa-solid fa-link link-icon"></i>
+      <input type="url" id="mediaUrl" placeholder="Paste video or media URL here..." autocomplete="off">
+      <button type="button" class="paste-btn" id="pasteBtn">
+        <i class="fa-regular fa-clipboard"></i> Paste
+      </button>
+    </div>
+
+    <button type="button" class="download-btn" id="fetchBtn">
+      <i class="fa-solid fa-bolt"></i>
+      <span>Get Download Links</span>
+    </button>
+
+    <section class="result-card" id="resultCard">
+      <div class="result-header">
+        <img id="resThumb" class="thumb" src="" alt="Preview">
+        <div class="result-info">
+          <h3 id="resTitle">Media Title</h3>
+          <p id="resMeta">Ready to download</p>
+        </div>
+      </div>
+      <div class="format-list" id="formatList"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="socials">
+        <a href="https://youtube.com/@ftgmtech?si=uhVG51G2UNOElHku" target="_blank" rel="noopener" aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+        <a href="https://whatsapp.com/channel/0029VbDQFi9KmCPUDQEwVW2W" target="_blank" rel="noopener" aria-label="WhatsApp Channel">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="https://t.me/FTGMHACKS" target="_blank" rel="noopener" aria-label="Telegram">
+          <i class="fa-brands fa-telegram"></i>
+        </a>
+      </div>
+      <p class="copyright">Powered by FTGM HACKS © 2026</p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const mediaUrl = document.getElementById('mediaUrl');
+    const pasteBtn = document.getElementById('pasteBtn');
+    const fetchBtn = document.getElementById('fetchBtn');
+    const resultCard = document.getElementById('resultCard');
+    const resThumb = document.getElementById('resThumb');
+    const resTitle = document.getElementById('resTitle');
+    const resMeta = document.getElementById('resMeta');
+    const formatList = document.getElementById('formatList');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    pasteBtn.addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          mediaUrl.value = text.trim();
+          showToast('Link pasted from clipboard');
+        } else {
+          showToast('Clipboard is empty');
+        }
+      } catch {
+        showToast('Clipboard access denied — paste manually');
+      }
+    });
+
+    fetchBtn.addEventListener('click', async () => {
+      const url = mediaUrl.value.trim();
+      if (!url) {
+        showToast('Please enter a valid URL');
+        mediaUrl.focus();
+        return;
+      }
+
+      fetchBtn.disabled = true;
+      fetchBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Processing...</span>';
+      resultCard.classList.remove('show');
+
+      try {
+        // TODO: Replace this mock block with your real API endpoint call:
+        // const res = await fetch(`https://your-api.workers.dev/?url=${encodeURIComponent(url)}`);
+        // const data = await res.json();
+        await new Promise((r) => setTimeout(r, 900));
+
+        const data = {
+          title: 'Sample Media File',
+          meta: 'Source: ' + new URL(url).hostname,
+          thumbnail: 'https://via.placeholder.com/160x110/0f172a/00e5ff?text=D-IT',
+          formats: [
+            { label: 'HD Video (MP4)', url: url, icon: 'fa-video' },
+            { label: 'Audio Only (MP3)', url: url, icon: 'fa-music' }
+          ]
+        };
+
+        resThumb.src = data.thumbnail;
+        resTitle.textContent = data.title;
+        resMeta.textContent = data.meta;
+        formatList.innerHTML = data.formats.map(f => `
+          <a class="format-btn" href="${f.url}" target="_blank" rel="noopener" download>
+            <i class="fa-solid ${f.icon}"></i>
+            <span>${f.label}</span>
+          </a>
+        `).join('');
+
+        resultCard.classList.add('show');
+        showToast('Download links ready!');
+      } catch (err) {
+        showToast('Invalid URL or API error');
+      } finally {
+        fetchBtn.disabled = false;
+        fetchBtn.innerHTML = '<i class="fa-solid fa-bolt"></i><span>Get Download Links</span>';
+      }
+    });
+  </script>
+</body>
+</html>
