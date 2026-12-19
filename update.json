@@ -4,13 +4,13 @@
   "apkUrl": "https://download-it-byftgm.vercel.app/D-IT.apk",
   "title": "New Update Available",
   "message": "D-IT 2.6 is available. Update now for the best experience.",
-  "forceUpdate": false,
+  "forceUpdate": true,
   "announcement": {
-    "id": "5",
+    "id": "2",
     "title": "New Offer Again",
     "message": "Get Capcut Pro",
     "imageUrl": "https://i.postimg.cc/RVM4Fy0z/pak-digital-store.png",
-    "buttonText": "Get",
+    "buttonText": "Get now",
     "buttonUrl": "https://ftgmtools.pages.dev"
   }
 }
