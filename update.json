@@ -1,1 +1,17 @@
-{"announcement":{"buttonText":"New Tool Added","buttonUrl":"https://ftgmdb.pages.dev","id":"1","imageUrl":"https://i.postimg.cc/504Y4qB1/sign-up-pak-digital-store.png","message":"Get Offer Now","showTimes":5,"title":"Hey Developer"},"apkUrl":"https://download-it-byftgm.vercel.app/D-IT.apk","forceUpdate":false,"message":"D-IT 2.7 is available. Update now for the best experience.","title":"New Update Available","versionCode":19,"versionName":"2.7"}
+{
+  "versionCode": 19,
+  "versionName": "2.7",
+  "apkUrl": "https://download-it-byftgm.vercel.app/D-IT.apk",
+  "title": "New Update Available",
+  "message": "D-IT 2.7 is available. Update now for the best experience.",
+  "forceUpdate": false,
+  "announcement": {
+    "id": "1",
+    "title": "Hey Developer",
+    "message": "Get Offer Now",
+    "imageUrl": "https://i.postimg.cc/504Y4qB1/sign-up-pak-digital-store.png",
+    "buttonText": "Join",
+    "buttonUrl": "https://ftgmdb.pages.dev",
+    "showTimes": 5
+  }
+}
